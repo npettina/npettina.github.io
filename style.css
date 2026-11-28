@@ -1,245 +1,226 @@
-/* Universal Resets & Premium Clean Typography */
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-
-    font-family: 'Josefin Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-optical-sizing: auto;
-    /* font-weight: 400; */
-    font-style: normal;
+:root {
+    --term-color: #33ff33;
+    --term-dim: #158015;
+    --term-bg: #030a03;
+    --term-glow: rgba(51, 255, 51, 0.5);
+    --term-font-size: 14px;
 }
+
+/* Color Schemes */
+.theme-green {
+    --term-color: #33ff33;
+    --term-dim: #158015;
+    --term-bg: #030a03;
+    --term-glow: rgba(51, 255, 51, 0.5);
+}
+
 
 body {
-    /* background-color: #121726; */
-    /* background-image: radial-gradient(#dc9750, #121726); */
-    /* background: linear-gradient(to bottom in oklch, oklch(19.74% 0.0798 1.63) 0.0%, oklch(21.94% 0.0881 5.08) 3.2%, oklch(24.94% 0.0987 10.11) 6.5%, oklch(28.55% 0.1106 16.11) 9.7%, oklch(32.51% 0.1232 22.29) 12.9%, oklch(36.60% 0.1353 27.96) 16.1%, oklch(40.58% 0.1457 32.42) 19.4%, oklch(44.48% 0.1544 35.14) 22.6%, oklch(48.65% 0.1631 36.44) 25.8%, oklch(52.96% 0.1712 36.97) 29.0%, oklch(57.25% 0.1782 37.36) 32.3%, oklch(61.36% 0.1837 38.25) 35.5%, oklch(65.15% 0.1869 40.29) 38.7%, oklch(68.49% 0.1870 43.97) 41.9%, oklch(71.49% 0.1834 48.99) 45.2%, oklch(74.22% 0.1773 54.90) 48.4%, oklch(76.77% 0.1701 61.32) 51.6%, oklch(79.21% 0.1633 67.84) 54.8%, oklch(81.62% 0.1585 74.07) 58.1%, oklch(84.06% 0.1535 79.73) 61.3%, oklch(86.64% 0.1494 85.65) 64.5%, oklch(89.24% 0.1479 91.73) 67.7%, oklch(91.72% 0.1502 97.56) 71.0%, oklch(93.94% 0.1579 102.75) 74.2%, oklch(95.77% 0.1731 106.90) 77.4%, oklch(97.06% 0.1732 109.60) 80.6%, oklch(97.72% 0.1106 110.57) 83.9%, oklch(97.87% 0.1043 110.17) 87.1%, oklch(97.68% 0.1321 108.91) 90.3%, oklch(97.34% 0.1228 107.29) 93.5%, oklch(97.00% 0.1124 105.81) 96.8%, oklch(96.85% 0.1069 104.97) 100.0%); */
-    
-    background-color: #121726; /* Deep cosmos fallback */
-    background-image: 
-        /* 1. The Bright Stellar Core (Top-Right corner) */
-        radial-gradient(
-        circle at 85% 12%, 
-        rgba(245, 184, 120, 0.35) 0%, 
-        transparent 35%
-        ),
-    /* 2. The Expanding Solar Corona / Amber Glow */
-    radial-gradient(
-      circle at 85% 12%, 
-      rgba(220, 151, 80, 0.2) 0%, 
-      rgba(30, 38, 64, 0.6) 50%, 
-      transparent 75%
-    ),
-    /* 3. Deep Space Base Gradient */
-    radial-gradient(
-      circle at 50% 50%, 
-      #1e2640 0%, 
-      #121726 70%, 
-      #0a0d16 100%
-    );
-    background-attachment: fixed; /*fix position of gradients*/
+    background: radial-gradient(circle at center, #181b26 0%, #030406 100%);
+    font-family: 'Fira Code', 'VT323', monospace;
+    color: var(--term-color);
     min-height: 100vh;
-
-    color: #D1D5DB;
-    line-height: 1.6;
+    overflow-x: hidden;
 }
 
-/* Navbar Style */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.5rem 5%;
-    background-color: #1e2640;/*rgba(251, 251, 253, 0.8);*/
-    backdrop-filter: blur(10px);
-    position: sticky;
+
+/* Fixed Arcade Exterior Housing */
+.arcade-cabinet {
+    background: linear-gradient(180deg, #232734 0%, #11131a 100%);
+    margin: auto;
+    width: 800px;
+
+    border-radius: 2rem;
+    padding: 1.75rem;
+    position: relative;
+    border: 5px solid #3b4050;
+    box-shadow:
+        0 35px 70px rgba(0, 0, 0, 0.95),
+        inset 0 4px 10px rgba(255, 255, 255, 0.12),
+        inset 0 -10px 25px rgba(0, 0, 0, 0.9);
+}
+
+/* Deep Interior Bezel with 3D Depth Viewport */
+.tunnel-viewport-housing {
+    background: #06070a;
+    border-radius: 1.25rem;
+    padding: 1rem;
+    position: relative;
+    border: 4px solid #141720;
+    box-shadow:
+        inset 0 20px 40px rgba(0, 0, 0, 0.95),
+        inset 0 -8px 20px rgba(0, 0, 0, 0.85);
+}
+
+/* 3D Tunnel Screen Box */
+.tunnel-screen {
+    position: relative;
+    background-color: var(--term-bg);
+    border-radius: 0.85rem;
+    overflow: hidden;
+    box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.95), 0 0 20px var(--term-glow);
+    border: 3px solid #11141c;
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+    perspective: 800px;
+    perspective-origin: center;
+    transform-style: preserve-3d;
+}
+
+/* Canvas Backdrop for 1st-Person Perspective Tunnel */
+#tunnel-canvas {
+    position: absolute;
     top: 0;
-    z-index: 100;
-    border-bottom: 5px solid #000;
-}
-
-.logo {
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-nav a {
-    text-decoration: none;
-    color: #dc9750;
-    margin-left: 2rem;
-    font-size: 0.95rem;
-    transition: color 0.2s ease;
-}
-
-nav a:hover {
-    color: #845629;
-}
-
-.btn-cv {
-    border: 2px solid #dc9750;
-    padding: 0.4rem 1rem;
-    border-radius: 4px;
-}
-
-/* Hero Section */
-.hero-section {
-    max-width: 1200px;
-    margin: 4rem auto;
-    padding: 0 5%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-}
-
-.hero-text h1 {
-    font-size: 3rem;
-    line-height: 1.15;
-    font-weight: 800;
-    margin-bottom: 1.5rem;
-}
-
-.subtitle {
-    font-size: 1.15rem;
-    color: #8D96A8;
-}
-
-/* Interactive Slider Widget */
-.scale-widget {
-    background: #dc965044;
-    border: 1px solid #dc9750;
-    border-radius: 12px;
-    padding: 2rem;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-}
-
-.slider-container {
-    margin-bottom: 1.5rem;
-}
-
-.slider-container label {
-    display: block;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #dc9750;
-    margin-bottom: 0.5rem;
-    font-weight: 600;
-}
-
-#scaleSlider {
+    left: 0;
     width: 100%;
-    accent-color: #dc9750; /*#0055ff*/
+    height: 100%;
+    z-index: 1;
+}
+
+/* Glass Glare & Depth Vignette */
+.glass-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.85) 100%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 25%, transparent 30%);
+    pointer-events: none;
+    z-index: 25;
+    border-radius: 0.85rem;
+}
+
+/* Foreground Terminal UI Overlay */
+.crt-screen-content {
+    color: var(--term-color);
+    text-shadow: 0 0 8px var(--term-glow);
+    position: relative;
+    z-index: 10;
+    font-size: var(--term-font-size);
+}
+
+/* Tilted Control Deck at Bottom */
+.control-deck {
+    background: linear-gradient(180deg, #181b24 0%, #0d0f14 100%);
+    border: 2px solid #2d3342;
+    border-radius: 1rem;
+    height: 200px;
+    transform: rotateX(8deg);
+    transform-origin: top center;
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, 0.8),
+        inset 0 2px 4px rgba(255, 255, 255, 0.1);
+}
+
+/* Hardware Sliders */
+input[type=range] {
+    -webkit-appearance: none;
+    background: #0a0c10;
+    height: 6px;
+    border-radius: 3px;
+    border: 1px solid #2a303f;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 16px;
+    width: 12px;
+    border-radius: 2px;
+    background: var(--term-color);
     cursor: pointer;
+    box-shadow: 0 0 6px var(--term-color);
 }
 
-.scope-display {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-    background: #1e2640;
-    padding: 1.5rem;
-    border-radius: 8px;
-    min-height: 140px;
+#webgl-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: transparent;
 }
 
-.scope-graphic {
-    width: 80px;
-    height: 80px;
-    background: #D1D5DB;
-    border-radius: 50%;
-    border: 1px solid #000;
-    flex-shrink: 0;
-    padding: 10px;
+/* Container that establishes the 3D viewing distance */
+#tunnel-workspace {
+    perspective: 900px;
+    perspective-origin: center center;
+    background: #020205;
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
 }
 
-.scope-caption h3 {
-    font-size: 1.1rem;
-    margin-bottom: 0.25rem;
+/* 3D Scene container holding everything */
+#room-container {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
 }
 
-.scope-caption p {
-    font-size: 0.9rem;
-    color: #8D96A8;
+#screen-display {
+    transform-style: preserve-3d;
 }
 
-/* Clean, Safe Project Grid */
-.projects-section {
-    max-width: 1200px;
-    margin: 6rem auto;
-    padding: 0 5%;
+/* --- CENTRAL DISPLAY SCREEN --- */
+#center-screen-container {
+    position: absolute;
+    width: min(82%, 650px);
+    aspect-ratio: 650 / 420;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) translateZ(-300px);
+    transform-style: preserve-3d;
+    pointer-events: auto;
+    z-index: 3;
 }
 
-.projects-section h2 {
-    margin-bottom: 2rem;
-    font-size: 2rem;
+/* --- GRID WALLS (Surrounding the Tunnel) --- */
+.grid-wall {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.75) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.75) 1px, transparent 1px);
+    background-size: 46px 46px;
+    opacity: 0.8;
 }
 
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
+#grid-floor {
+    inset: auto 0 0;
+    height: 40%;
+    z-index: 1;
+    transform: perspective(320px) rotateX(55deg);
+    transform-origin: bottom center;
+    mask-image: linear-gradient(to top, #000 15%, transparent 100%);
 }
 
-.project-card {
-    background: #1e2640;
-    border: 2px solid #1e2640;
-    border-radius: 8px;
-    padding: 1.5rem;
-    transition: all 0.3s ease;
+#grid-ceiling {
+    inset: 0 0 auto;
+    height: 40%;
+    z-index: 1;
+    transform: perspective(320px) rotateX(-55deg);
+    transform-origin: top center;
+    mask-image: linear-gradient(to bottom, #000 15%, transparent 100%);
 }
 
-.project-card .tag {
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: #43849e;
-    display: inline-block;
-    margin-bottom: 0.75rem;
+#grid-left {
+    inset: 0 auto 0 0;
+    width: 34%;
+    z-index: 2;
+    transform: perspective(210px) rotateY(38deg);
+    transform-origin: left center;
+    mask-image: linear-gradient(to right, #000 35%, transparent 100%);
 }
 
-.project-card h3 {
-    font-size: 1.2rem;
-    color: #D1D5DB;
-    margin-bottom: 0.5rem;
+#grid-right {
+    inset: 0 0 0 auto;
+    width: 34%;
+    z-index: 2;
+    transform: perspective(210px) rotateY(-38deg);
+    transform-origin: right center;
+    mask-image: linear-gradient(to left, #000 35%, transparent 100%);
 }
-
-.project-card p {
-    font-size: 0.9rem;
-    color: #8D96A8;
-}
-
-/* Highlight matching card visually when interacting with the slider */
-.active-card {
-    border-color: #dc9750; /*#0055ff*/;
-    box-shadow: 0 8px 30px rgba(0, 85, 255, 0.05);
-}
-
-@media(max-width: 768px) {
-    .hero-section { grid-template-columns: 1fr; gap: 2rem; }
-}
-
-/* About Page */
-.about {
-    max-width: 1200px;
-    margin: 4rem auto;
-    padding: 0 5%;
-    /* display: grid; */
-    gap: 4rem;
-    align-items: center;
-}
-
-.about p {
-    max-width: 1200px;
-    margin: 2rem auto;
-    padding: 0 5%;
-    gap: 4rem;
-    align-items: center;
-    /* text-align: justify; */
-}
-
-/* .image {
-    max-width:550px;
-    border: 2px solid #1e2640;
-    
-} */

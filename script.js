@@ -42,17 +42,17 @@ const cards = document.querySelectorAll('.project-card');
 
 slider.addEventListener('input', (e) => {
     const val = e.target.value;
-    
+
     // 1. Update text and SVG layout within the hero core widget
     scaleDisplay.textContent = scaleData[val].display;
     scopeTitle.textContent = scaleData[val].title;
     scopeDesc.textContent = scaleData[val].desc;
     visualAsset.innerHTML = scaleData[val].svg;
-    
+
     // 2. Automatically sync with the professional project list further down
     cards.forEach(card => {
         card.classList.remove('active-card');
-        if(card.getAttribute('data-step') == val) {
+        if (card.getAttribute('data-step') == val) {
             card.classList.add('active-card');
         }
     });

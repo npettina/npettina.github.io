@@ -27,12 +27,16 @@
         </nav>
     </header>
 
+    <canvas id="webgl-canvas"></canvas>
+
     <main>
         <!-- The Multi-Scale Hero Section -->
         <section class="about">
             <div>
                 <h1>About Me</h1>
-                <img src="/assets/me_and_einstein.JPG" alt="Me and Einstein" style="float:left;max-width:550px;padding: 5%;clip-path: ellipse(40% 35%);">
+                <div class="about-image">
+                    <img src="/assets/me_and_einstein.JPG" alt="Me and Einstein" class="about-image-jpg">
+                </div>
                 <p> 
                     Hi, I'm Noah! I have a hugely diverse background in research mostly spanning the bridge between optics, biophysics, 
                     bioinformatics, and most recently astrophysics. I recently (September 2026) started my first year as a Master's student 
@@ -46,6 +50,9 @@
             </div>
         </section>
     </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="/src/glass.js"></script>
     
 </body>
 
