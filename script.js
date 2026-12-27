@@ -1,59 +1,173 @@
-// Scale step database
-const scaleData = {
-    1: {
-        display: "10⁻⁹ m (Nanoscale)",
-        title: "Two-Photon Polymerization of Hydrogels",
-        desc: "Developed and interfaced with a microscope compatible with two-photon polymerization and fluorescence microscopy to probe cellular properties.",
-        svg: `<line x1="20" y1="50" x2="80" y2="50" stroke="#0055ff" stroke-width="3" />
-        <circle cx="50" cy="50" r="6" fill="#ff2d55"/>`
+// main page shaders
+import { createShader } from 'shaders/js';
+
+const bgCanvas = document.getElementById('bg-canvas');
+const heroCanvas = document.getElementById('hero-shader-canvas');
+
+const FORTUNE_URL = 'html/fortune.html'; // fortune page
+
+const nebulaPrismHeight = 0.45;
+const nebulaPrismScale = 2;
+
+// Keep Prism, Particles, and Nebula together with shared normalized offsets
+  const nebulaProps = {
+    center: { x: 0.5, y: nebulaPrismHeight },
+    coreColor: '#fa9e65',
+    gasColor: '#7d0775',
+    glow: 0.27,
+    highlight: 0.3,
+    highlightSoftness: 0.25,
+    shape: {
+      type: 'pyramid3D',
+      size: 0.18,
+      height: 0.26,
+      rotX: {
+        type: 'auto-animate',
+        mode: 'ping-pong',
+        outputMin: -10,
+        outputMax: 10,
+        speed: 0.1,
+        easing: 'sine',
+      },
+      rotY: {
+        type: 'auto-animate',
+        mode: 'loop',
+        outputMin: -180,
+        outputMax: 180,
+        speed: 0.2,
+        easing: 'linear',
+      },
+      rotZ: 0,
     },
-    2: {
-        display: "10⁻⁶ m (Bacteria)",
-        title: "Bacterial Motility, Biophysics, and Modeling",
-        desc: "Modeled behavior, interactions, and motility trajectories of flagellated bacteria in semi-fluid environments.",
-        svg: `<ellipse cx="50" cy="50" rx="30" ry="10" stroke="#1c6b18" stroke-width="2" fill="none"/>
-                <path d="M 20 20 Q 50 80 80 20" stroke="#0055ff" stroke-width="1.5" fill="none" opacity="0.6"/>`
+    scale: nebulaPrismScale,
+    shapeType: 'pyramid3D',
+    veilColor: '#5a61d3',
+  };
+
+  const particlesProps = {
+    agitation: 0.62,
+    center: { x: 0.5, y: nebulaPrismHeight+0.03 },
+    colorA: '#ff0000',
+    colorB: '#00ffff',
+    colorSpace: 'hsv',
+    mouseInfluence: -0.5,
+    particleShape: 'glow',
+    shape: {
+      type: 'blob3D',
+      radius: 0.18*(nebulaPrismScale+1),
+      wobble: 0.07,
+      wobbliness: 5,
+      speed: 1,
+      rotX: 0,
+      rotY: 0,
+      rotZ: 0,
     },
-    3: {
-        display: "10⁻³ m (Networks)",
-        title: "Genetic Variation in Psychiatric Disease",
-        desc: "Developed high-dimensional analytical pipelines to understand the influence of genetic and transcriptomic variations in human stem cell-derived neural cells in response to pharmacogenetic perturbations.",
-        svg: `<line x1="30" y1="30" x2="50" y2="70" stroke="#0055ff" stroke-width="1"/>
-            <line x1="70" y1="30" x2="50" y2="70" stroke="#0055ff" stroke-width="1"/>
-            <circle cx="30" cy="30" r="4" fill="#0055ff"/>
-            <circle cx="70" cy="30" r="4" fill="#0055ff"/>
-            <circle cx="50" cy="70" r="4" fill="#ff2d55"/>`
-    },
-    4: {
-        display: "10⁹ m+ (Planets)",
-        title: "Exoplanets, Atmospheres, and More",
-        desc: "Interested in studying exoplanetary systems and improving detection methods. More to come!",
-        svg: `<circle cx="50" cy="50" r="25" fill="#ffb300"/>
-        <circle cx="25" cy="50" r="6" fill="#0055ff"/>`
+    shapeType: 'blob3D',
+    spread: 0.9,
+    // scale: nebulaPrismScale,
+  };
+
+  const prismProps = {
+    beamWidth: 0.008,
+    endFalloff: 0.95,
+    position: { x: 0, y: nebulaPrismHeight+0.07 },
+    saturation: 1,
+    softness: 0.03,
+    speed: 0.03,
+    splitPosition: { x: 0.49, y: 0.48 },
+    spread: 0.35,
+    startFalloff: 0,
+    scale: nebulaPrismScale,
+  };
+
+  const HIT_RADIUS_X = 0.16;
+  const HIT_RADIUS_Y = 0.28;
+
+  function isOverHeroNebula(clientX, clientY) {
+    if (!heroCanvas) return false;
+    const rect = heroCanvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return false;
+
+    const nx = (clientX - rect.left) / rect.width;
+    const ny = (clientY - rect.top) / rect.height;
+
+    const dx = (nx - nebulaProps.center.x) / HIT_RADIUS_X;
+    const dy = (ny - nebulaProps.center.y) / HIT_RADIUS_Y;
+
+    return dx * dx + dy * dy <= 1;
+  }
+
+  heroCanvas?.addEventListener('pointermove', (event) => {
+    heroCanvas.style.cursor = isOverHeroNebula(event.clientX, event.clientY)
+      ? 'pointer'
+      : 'default';
+  });
+
+  heroCanvas?.addEventListener('click', (event) => {
+    if (event.button !== 0) return;
+    if (isOverHeroNebula(event.clientX, event.clientY)) {
+      window.location.href = FORTUNE_URL;
     }
-};
+  });
 
-const slider = document.getElementById('scaleSlider');
-const scaleDisplay = document.getElementById('scaleDisplay');
-const scopeTitle = document.getElementById('scopeTitle');
-const scopeDesc = document.getElementById('scopeDesc');
-const visualAsset = document.getElementById('visualAsset');
-const cards = document.querySelectorAll('.project-card');
+  if (navigator.gpu) {
+    const jobs = [];
 
-slider.addEventListener('input', (e) => {
-    const val = e.target.value;
-    
-    // 1. Update text and SVG layout within the hero core widget
-    scaleDisplay.textContent = scaleData[val].display;
-    scopeTitle.textContent = scaleData[val].title;
-    scopeDesc.textContent = scaleData[val].desc;
-    visualAsset.innerHTML = scaleData[val].svg;
-    
-    // 2. Automatically sync with the professional project list further down
-    cards.forEach(card => {
-        card.classList.remove('active-card');
-        if(card.getAttribute('data-step') == val) {
-            card.classList.add('active-card');
-        }
-    });
-});
+    if (bgCanvas) {
+      jobs.push(
+        createShader(
+          bgCanvas,
+          {
+            components: [
+              {
+                type: 'MeshGradient',
+                id: 'idmx0ql1bjexs82rkiy',
+                props: {
+                  count: 2,
+                  drift: 1,
+                  seed: 47,
+                  speed: 10,
+                  stops: [
+                    { color: '#700202', position: 0.1517 },
+                    { color: '#401778', position: 0.5488 },
+                    { color: '#0b0045', position: 1 },
+                  ],
+                  swirl: 0.04,
+                  variation: 0.42,
+                  visible: true,
+                },
+              },
+              {
+                type: 'CursorRipples',
+                id: 'idmx0ql1bjlw4gjf43r',
+                props: {
+                    chromaticSplit: 3,
+                    edges: 'transparent',
+                    intensity: 2.2,
+                },
+              },
+            ],
+          },
+          { toneMapping: 'aces' }
+        )
+      );
+    }
+
+    if (heroCanvas) {
+      jobs.push(
+        createShader(
+          heroCanvas,
+          {
+            components: [
+              { type: 'Prism', id: 'idmx0vu9fgweugnluvj', props: prismProps },
+              { type: 'Particles', id: 'idmx0wovvtgrwxul3ft', props: particlesProps },
+              { type: 'Nebula', id: 'idmx0td0lf1hvssh50b', props: nebulaProps },
+            ],
+          },
+          { toneMapping: 'aces' }
+        )
+      );
+    }
+
+    await Promise.all(jobs);
+  }

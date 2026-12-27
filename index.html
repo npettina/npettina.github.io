@@ -7,7 +7,19 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <script type="importmap">
+      {
+        "imports": {
+          "shaders/js": "https://esm.sh/shaders/js"
+        }
+      }
+    </script>
     
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="assets/custom_favicon.png">
@@ -17,7 +29,7 @@
 
     <!-- Standard Professional Navigation Header -->
     <header class="navbar">
-        <div class="logo">NOAH PETTINARI</div>
+        <div class="logo">noah pettinari</div>
         <nav>
             <b><a href="index.html">Home</a></b>
             <a href="html/about.html">About</a>
@@ -27,72 +39,65 @@
         </nav>
     </header>
 
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
     <main>
+        <h1 class="title-name">noah pettinari</h1>
         <!-- The Multi-Scale Hero Section -->
         <section class="hero-section">
+
+            <canvas id="hero-shader-canvas" aria-label="Interactive Nebula"></canvas>
+
             <div class="hero-text">
                 <h1>decoding complex dynamic systems across scales</h1>
                 <p class="subtitle">
-                    First-year Master's student in Astrophysics and Cosmology at the University of Padua. 
-                    Physicist with a passion for the micro and the macro. 
+                    First-year Master's student in Astrophysics and Cosmology at the University of Padua.
+                    Physicist with a passion for the micro and the macro.
                     Avid baker and lover of all things glutinous.
                 </p>
-            </div>
-
-            <!-- The Tidy Interactive Core -->
-            <div class="scale-widget">
-                <div class="slider-container">
-                    <label for="scaleSlider">Research Scale: <span id="scaleDisplay">10⁻⁹ m (Nanoscale)</span></label>
-                    <input type="range" id="scaleSlider" min="1" max="4" value="1" step="1">
-                </div>
-                
-                <!-- Dynamic Scope Display Area -->
-                <div class="scope-display" id="scopeDisplayBox">
-                    <div class="scope-graphic" id="scopeGraphic">
-                        <!-- Tiny SVG graphic updates dynamically via JavaScript -->
-                        <svg viewBox="0 0 100 100" id="visualAsset">
-                            <line x1="20" y1="50" x2="80" y2="50" stroke="#0055ff" stroke-width="3" />
-                            <circle cx="50" cy="50" r="6" fill="#ff2d55"/>
-                            <!-- <circle cx="50" cy="50" r="30" stroke="#0055ff" stroke-width="2" fill="none"/> -->
-                            <!-- <path d="M 20 20 Q 50 80 80 20" stroke="#0055ff" stroke-width="1.5" fill="none" opacity="0.4"/> -->
-                        </svg>
-                    </div>
-                    <div class="scope-caption">
-                        <h3 id="scopeTitle">Two-Photon Polymerization of Hydrogels</h3>
-                        <p id="scopeDesc">Developed and interfaced with a microscope compatible with two-photon polymerization and fluorescence microscopy to probe cellular properties.</p>
-                    </div>
-                </div>
             </div>
         </section>
 
         <!-- Clean, Grid-Based Project Showcase (HR Friendly) -->
-        <section id="research" class="projects-section">
-            <h2>Past Research</h2>
+        <section class="projects-section">
+            <h2>at a glance</h2>
             <div class="projects-grid">
-                <div class="project-card active-card" data-step="1">
-                    <span class="tag">Nanoscale / Hardware / Software</span>
+                <div class="project-card">
+                    <span class="tag">about me</span>
+                    <h3>Physicist, baker, tutor, and fortune teller</h3>
+                    <p>Before studying at University of Padua, I worked in health tech in New York, explored the brain in Boston, and studied and tutored physics in Oregon. Nowadays you can find me baking cookies while studying astrophysics.</p>
+                </div>
+                <div class="project-card" data-step="1">
+                    <span class="tag">research</span>
                     <h3>Two-Photon Polymerization for Cellular Characterization</h3>
                     <p>Constructed and aligned an optical system utilizing a pulsed NIR laser for hydrogel polymerization. Additionally custom-built a GUI for fine-tuned stage control and polymerization parameters.</p>
                 </div>
                 <div class="project-card" data-step="2">
-                    <span class="tag">Bacteria / Biophysics / Modeling</span>
+                    <span class="tag">research</span>
                     <h3>Bacterial Motility, Populations, and Modeling</h3>
                     <p>Characterized bacterial motility across several species and developed a SVM-based classifier to clarify species types in communal environments.</p>
                 </div>
                 <div class="project-card" data-step="3">
-                    <span class="tag">Networks / Genomics / Transcriptomics</span>
+                    <span class="tag">research</span>
                     <h3>Genetic Variation in Psychiatric Disease</h3>
-                    <p>Built high-dimensional transcriptomics pipelines to analyze transcriptomic effects of pharmacogenetic perturbations in human stem cell-derived neural cell types.</p>
+                    <p>Built high-dimensional transcriptomics pipelines to analyze the effects of pharmacogenetic perturbations in human stem cell-derived neural cell types.</p>
                 </div>
                 <div class="project-card" data-step="4">
-                    <span class="tag">Planets / Astrophysics</span>
+                    <span class="tag">research</span>
                     <h3>Exoplanets, Atmospheres, and Modeling</h3>
                     <p>As a first-year Master's student, I want to leverage my experience in modeling, image analysis, and spectral decomposition to better understand how we detect and characterize extrasolar planets.</p>
+                </div>
+                <div class="project-card">
+                    <span class="tag">contact</span>
+                    <a href="https://www.linkedin.com/in/noah-pettinari-716419216/" class="fa fa-linkedin"></a>
+                    <a href="https://github.com/npettina" class="fa fa-github"></a>
+                    <a href="mailto:noah.pettinari@gmail.com" class="fa fa-envelope"></a>
+                    
                 </div>
             </div>
         </section>
     </main>
 
-    <script src="script.js"></script>
+    <script src="script.js" type="module"></script>
 </body>
 </html>

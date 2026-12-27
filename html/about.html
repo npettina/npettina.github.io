@@ -3,12 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | Noah Pettinari | Portfolio</title>
-
+    <title>Noah Pettinari | Portfolio</title>
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
 
+    <script type="importmap">
+      {
+        "imports": {
+          "shaders/js": "https://esm.sh/shaders/js"
+        }
+      }
+    </script>
+    
     <link rel="stylesheet" href="../style.css">
     <link rel="icon" href="/assets/custom_favicon.png">
 </head>
@@ -17,7 +28,7 @@
 
     <!-- Standard Professional Navigation Header -->
     <header class="navbar">
-        <div class="logo">NOAH PETTINARI</div>
+        <div class="logo">noah pettinari</div>
         <nav>
             <a href="../index.html">Home</a>
             <b><a href="/html/about.html">About</a></b>
@@ -27,26 +38,72 @@
         </nav>
     </header>
 
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
     <main>
         <!-- The Multi-Scale Hero Section -->
         <section class="about">
-            <div>
-                <h1>About Me</h1>
-                <img src="/assets/me_and_einstein.JPG" alt="Me and Einstein" style="float:left;max-width:550px;padding: 5%;clip-path: ellipse(40% 35%);">
-                <p> 
-                    Hi, I'm Noah! I have a hugely diverse background in research mostly spanning the bridge between optics, biophysics, 
-                    bioinformatics, and most recently astrophysics. I recently (September 2026) started my first year as a Master's student 
-                    at the University of Padua in Italy studying Astrophysics and Cosmology. While I'm still exploring topics in modern 
-                    astrophysical research, I'm currently interested in planetary systems: more specifically, I hope to leverage the latest 
-                    advances in astronomical spectroscopy to study exoplanet atmospheres.
+        <div class="about__inner">
+            <header class="about__header">
+            <h1>About Me</h1>
+            </header>
+
+            <div class="about__row">
+            <figure class="about__media">
+                <img
+                src="/assets/me_in_venice.png"
+                alt="Noah in Venice"
+                class="about__photo"
+                loading="lazy"
+                />
+            </figure>
+            <div class="about__copy">
+                <p>
+                Hi, I'm Noah! I have a hugely diverse background in research mostly spanning the bridge between
+                optics, biophysics, bioinformatics, and astrophysics. I recently (September 2026) started my
+                first year as a Master's student at the University of Padua in Italy studying Astrophysics and
+                Cosmology.
                 </p>
                 <p>
-                    Outside of research, I spend most of my time reading, crafting new recipes in the kitchen, and traveling. 
+                While I'm still exploring topics in modern astrophysical research, I'm currently interested in
+                planetary systems: more specifically, I hope to leverage the latest advances in astronomical
+                spectroscopy to study exoplanet atmospheres.
                 </p>
             </div>
+            </div>
+
+            <div class="about__row about__row--reverse">
+            <figure class="about__media">
+                <img
+                src="/assets/traveler.png"
+                alt="Noah with too many suitcases"
+                class="about__photo"
+                loading="lazy"
+                />
+            </figure>
+            <div class="about__copy">
+                <p>
+                Outside of research, I spend most of my time practicing my programming skills, crafting new
+                recipes in the kitchen, learning how to read tarot, and traveling!
+                </p>
+            </div>
+            </div>
+
+            <div class="about__courses">
+            <h2>Current Courses</h2>
+            <ul class="course-list">
+                <li>Fundamentals of Astrophysics and Cosmology</li>
+                <li>Observational Astrophysics</li>
+                <li>General Relativity for Astrophysics and Cosmology</li>
+                <li>Infrared and Optical Instrumentation</li>
+                <li>Mathematical and Numerical Methods</li>
+            </ul>
+            </div>
+        </div>
         </section>
     </main>
     
+    <script src="../script.js" type="module"></script>
 </body>
 
 </html>

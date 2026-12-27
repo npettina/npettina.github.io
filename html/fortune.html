@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noah Pettinari | Portfolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "shaders/js": "https://esm.sh/shaders/js"
+        }
+      }
+    </script>
+    
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" href="/assets/custom_favicon.png">
+</head>
+
+<body>
+
+    <!-- Standard Professional Navigation Header -->
+    <header class="navbar">
+        <div class="logo">noah pettinari</div>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="/html/about.html">About</a>
+            <a href="/html/research.html">Research</a>
+            <a href="/html/publications.html">Publications</a>
+            <a href="/html/cv.html" class="btn-cv">View CV (PDF)</a>
+        </nav>
+    </header>
+
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <main>
+      <div class="page-wrapper">
+        <div class="fortune-title">
+            <h1>to understand the future<br> we must first understand ourselves</h1>
+        </div>
+
+        <div id="card-stage">
+          <div class="card" id="card" onclick="drawCard()">
+            <div class="card-inner">
+              <!-- Card Back -->
+              <div class="card-face card-back">
+                <img src="/assets/tarot_back.png" height="300px" alt="card back">
+              </div>
+              <!-- Card Front -->
+              <div class="card-face card-front">
+                <img id="front-img" src="" alt="Drawn Card">
+              </div>
+            </div>
+          </div>
+
+          <div id="card-text">
+            <p>discover your identity</p>
+          </div>
+
+          <!-- Appears after a card is drawn -->
+          <button id="show-all-btn" type="button" onclick="toggleAllCards()">explore the deck</button>
+
+          <!-- Populated when the button is clicked -->
+          <div id="all-cards-grid"></div>
+        </div>
+      </div>
+        
+        
+    </main>
+
+    <script>
+      const cards = [
+        { id: 0, image: "/assets/tarot_1.png", 
+          name: "THE BACTERIUM",
+          text: ["Resilient, adaptable, and most of the time vastly underestimated.", "In the positive, you thrive anywhere you are planted. You possess an unmatched ability to cooperate and succeed in new environments.","In the negative, you may sometimes find yourself tumbling through obstacles with no clear direction. Unchecked persistence can easily turn into stubbornness.","Remember that surviving is only the beginning - you are allowed to grow beyond the chaos."] },
+        { id: 1, image: "/assets/tarot_2.png", 
+          name: "THE PHOTON",
+          text: ["Fast, energetic, and limitless.","In the positive, your ambition knows almost no bounds. Your energy is a spark of inspiration to those around you, and you bring warmth to those who need it most.","In the negative, your unbridled energy may cause you to be easily distracted, or run yourself ragged.","Remember that even the most ambitious need a moment's rest sometimes."] },
+        { id: 2, image: "/assets/tarot_3.png", 
+          name: "THE NEURON",
+          text: ["Pragmatic, organized, and a protector.","In the positive, you are able to organize even the most chaotic of situations into easily managed tasks. You act as the voice of reason to those in your life - attempting to protect them from the follies of others (sometimes themselves).","In the negative, you may find that you struggle with the release of control.","Remember that we cannot control everything in our lives - uncertainty is part of the joy of living. "] },
+        { id: 3, image: "/assets/tarot_4.png", 
+          name: "THE ASTRONOMER",
+          text: ["Hopeful, optimistic, and a dreamer.","In the positive, your youthful spirit brings boundless optimism to any situation you find yourself in. Even in your darkest moments, you are always able to find the silver lining.","In the negative, your optimism may easily lend to naivety - delusions may often land you in difficult situations.","Remember that, when yielded properly, optimism has the opportunity to both ground us and allow us to achieve our greatest dreams."] }
+      ];
+
+      const cardEl = document.getElementById("card");
+      const frontImg = document.getElementById("front-img");
+      const cardText = document.getElementById("card-text");
+      let hasDrawn = false; // variable to track if user has drawn card; restrict to one card draw
+
+      const showAllBtn = document.getElementById("show-all-btn");
+      const allCardsGrid = document.getElementById("all-cards-grid");
+
+      // Helper so both the drawn view and the grid view format paragraphs identically
+      function formatParagraphs(paragraphs) {
+        const list = Array.isArray(paragraphs)
+          ? paragraphs
+          : paragraphs.split(/\n\s*\n/);
+        return list.map(text => `<p>${text.trim()}</p>`).join("");
+      }
+
+      function drawCard() {
+        // restrict user to only drawing one card
+        if (hasDrawn) return;
+        hasDrawn = true;
+
+        // If already flipped, reset it back face-down first
+        if (cardEl.classList.contains("flipped")) {
+          cardEl.classList.remove("flipped");
+          cardText.textContent = "";
+          return;
+        }
+
+        // Pick a random ID from 0, 1, 2, or 3
+        const randomId = Math.floor(Math.random() * cards.length);
+        const selected = cards.find(c => c.id === randomId);
+
+        // Update image and text, then flip
+        frontImg.src = selected.image;
+        cardEl.classList.add("flipped");
+
+        cardText.innerHTML = `<h2>${selected.name}</h2>${formatParagraphs(selected.text)}`;
+
+        // Reveal the "View All Cards" button
+        showAllBtn.style.display = "inline-block";
+      }
+
+      function toggleAllCards() {
+          const isVisible = allCardsGrid.classList.toggle("visible");
+          showAllBtn.textContent = isVisible ? "hide" : "explore the deck";
+
+          // Build the grid HTML once on first click
+          if (isVisible && allCardsGrid.innerHTML === "") {
+            allCardsGrid.innerHTML = cards
+              .map(card => `
+                <div class="grid-card-item">
+                  <img src="${card.image}" alt="${card.name}">
+                  <div class="grid-card-content">
+                    <h3>${card.name}</h3>
+                    ${formatParagraphs(card.text)}
+                  </div>
+                </div>
+              `)
+              .join("");
+          }
+      }
+    </script>
+    <script src="../script.js" type="module"></script>
+</body>
+</html>

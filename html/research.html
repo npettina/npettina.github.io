@@ -3,11 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | Noah Pettinari | Portfolio</title>
-
+    <title>Noah Pettinari | Portfolio</title>
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "shaders/js": "https://esm.sh/shaders/js"
+        }
+      }
+    </script>
     
     <link rel="stylesheet" href="../style.css">
     <link rel="icon" href="/assets/custom_favicon.png">
@@ -17,7 +28,7 @@
 
     <!-- Standard Professional Navigation Header -->
     <header class="navbar">
-        <div class="logo">NOAH PETTINARI</div>
+        <div class="logo">noah pettinari</div>
         <nav>
             <a href="../index.html">Home</a>
             <a href="/html/about.html">About</a>
@@ -27,17 +38,121 @@
         </nav>
     </header>
 
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
     <main>
         <!-- The Multi-Scale Hero Section -->
-        <section class="hero-section">
+        <section class="research-hero-section">
             <div class="hero-text">
                 <h1>decoding complex dynamic systems across scales</h1>
-                <p class="subtitle">
-                    First-year Master's student in Astrophysics and Cosmology at the University of Padua. 
-                    Physicist with a passion for the micro and the macro. 
-                    Avid baker and lover of all things glutinous.
-                </p>
             </div>
+        </section>
+        <section class="research-section">
+            <h1>themes of inquiry</h1>
+
+            <table class="research-table">
+                <tr>
+                    <th><h2>biophysics</h2></th>
+                    <td>
+                        how does macroscopic collective behavior emerge from microscopic bacterial interactions?
+                    </td>
+                </tr>
+                <tr>
+                    <th><h2>cellular neuroscience</h2></th>
+                    <td>
+                        how does common genetic variation in humans influence pharmacological response and psychiatric disease?
+                    </td>
+                </tr>
+                <tr>
+                    <th><h2>astrophysics</h2></th>
+                    <td>
+                        what can we learn from examining the diversity of exoplanetary environments?
+                    </td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="research-section">
+            <h1>project spotlight</h1>
+            <div>
+                <h2><a href="https://doi.org/10.64898/2026.11.16.767064" target="_blank">pharmacological perturbations in stem-cell derived neural cell "villages"</a></h2>
+                <p class="subtitle">professional project</p>
+            </div>
+            <div>
+                <h2>constructing multifunctional microscopes for fluorescent imaging</h2>
+                <p class="subtitle">professional project</p>
+            </div>
+            <div>
+                <h2>modeling reaction-diffusion systems</h2>
+                <p class="subtitle">personal project</p>
+            </div>
+        </section>
+
+        <section class="research-section">
+            <h1>methods and techniques</h1>
+            <table class="research-table">
+                <tr>
+                    <th><h2>optics</h2></th>
+                    <td>
+                        Much of my previous research experience involved extensive experience with optics. Notably, I've assisted in 
+                        the design, construction, and alignment of several light-sheet fluorescence microscopes (LSFMs) as well as a 
+                        fluorescent microscope designed for two-photon polymerization of biocompatible hydrogels.
+                    </td>
+                </tr>
+                <tr>
+                    <th><h2>physical modeling, image analysis, and simulations</h2></th>
+                    <td>
+                        My past experience in microscopy has led me to have a strong background in image processing and analysis. 
+                        Specifically, I developed several algorithms for identifying, tracking, and quantifying particle 
+                        trajectories from fluorescent imaging data. Additionally, my background in computational physics has allowed me to 
+                        explore various physical problems through numerical simulations. One example is my exploration of reaction-diffusion systems 
+                        by numerically solving systems of partial differential equations in both space and time to explore their chaotic behavior.
+                    </td>
+                </tr>
+                <tr>
+                    <th><h2>high-dimensional statistical analysis</h2></th>
+                    <td>
+                        During my time working at the Broad Institute, I worked closely with sequencing data studying the human response to 
+                        pharmacological and genetic perturbations. I developed several processing pipelines to streamline data processing from bulk 
+                        RNA sequencing, single-cell RNA sequencing, and whole genome sequencing. I additionally developed workflows to identify 
+                        candidate "response QTLs", i.e., genes which are (i) induced by a perturbation (ii) in a genotype-dependent manner. I 
+                        additionally utilized dimensionality reduction techniques, parallel processing approaches, latent factor analyses, and 
+                        high-dimensional statistical tests to identify differential responses to pharmacogenetic perturbations in stem 
+                        cell-derived neural cell types.
+                    </td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="research-section">
+            <h1>research interests</h1>
+            <h2>exoplanetary environments</h2>
+            <p>
+                how do stellar environments affect exoplanetary atmospheres?
+                <br><br>
+                how can multi-wavelength observations (e.g., radio, optical, IR) be leveraged to better understand 
+                exoplanets and their potential for habitability?
+                <br><br>
+                how can computational models be used to improve on existing methods of biosignature detection?
+                <br><br>
+            </p>
+
+            <h2>planet formation and stellar environments</h2>
+            <p>
+                how can the mass boundary between brown dwarfs and gas giants be better defined?
+                <br><br>
+                can planetary type be predicted from observations of protoplanetary disk structure and composition?
+                <br><br>
+            </p>
+
+            <h2>exoplanet detection</h2>
+            <p>
+                how can observations of extrasolar systems be improved to detect low-mass exoplanets?
+            </p>
+        </section>
+
+    <script src="../script.js" type="module"></script>
+    </main>
 </body>
 
 </html>

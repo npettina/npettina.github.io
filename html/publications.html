@@ -3,12 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | Noah Pettinari | Portfolio</title>
-
+    <title>Noah Pettinari | Portfolio</title>
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
 
+    <script type="importmap">
+      {
+        "imports": {
+          "shaders/js": "https://esm.sh/shaders/js"
+        }
+      }
+    </script>
+    
     <link rel="stylesheet" href="../style.css">
     <link rel="icon" href="/assets/custom_favicon.png">
 </head>
@@ -17,7 +28,7 @@
 
     <!-- Standard Professional Navigation Header -->
     <header class="navbar">
-        <div class="logo">NOAH PETTINARI</div>
+        <div class="logo">noah pettinari</div>
         <nav>
             <a href="../index.html">Home</a>
             <a href="/html/about.html">About</a>
@@ -27,17 +38,124 @@
         </nav>
     </header>
 
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
     <main>
         <!-- The Multi-Scale Hero Section -->
-        <section class="hero-section">
-            <div class="hero-text">
-                <h1>decoding complex dynamic systems across scales</h1>
-                <p class="subtitle">
-                    First-year Master's student in Astrophysics and Cosmology at the University of Padua. 
-                    Physicist with a passion for the micro and the macro. 
-                    Avid baker and lover of all things glutinous.
+        <section class="publication-section">
+            <div class="publication-text">
+                <a href="https://doi.org/10.64898/2026.11.16.767064" target="_blank"><h2>Pharmacological and genetic access to astrocytic cholesterol programs in human neural cells</h2></a>
+                <p class="subtitle">The Broad Institute of MIT and Harvard, Boston, MA, USA</p>
+                <p class="publication-summary">
+                    <b>My contribution: </b>
+                    RNA-seq data analysis, including differential gene expression, eQTL discovery, rQTL candidate selection, latent factor analysis, and gene set enrichment analysis
+                    <br><br>
+                    Astrocyte-neuron interactions are known to control critical cellular functions in the brain: 
+                    cholesterol metabolism, cell adhesion, and synaptic gene expression, all of which have been 
+                    associated with complex polygenic disorders such as schizophrenia. However, the mechanisms by 
+                    which these interactions can be selectively modulated are still unknown. 
+                    <br>
+                    <br>
+                    Here, we examined how naturally occurring common human genetic variation influences the response 
+                    to two different types of perturbations: (a) pharmacological perturbations via 
+                    antipsychotics and cholesterol metabolism modulators, and (b) genetic perturbations of 
+                    genes implicated in schizophrenia and other metabolic pathways. 
+                    <br>
+                    <br>
+                    We identified two key findings: 
+                    1. Common genetic variation influenced expression of several cholesterol-related genes. 
+                    2. Repression of LDLR induced coordinated expression of cholesterol-biosynthesis genes 
+                        in astrocytes that overlapped with astrocyte responses to clozapine and neuronal contact.
+                    <br>
+                    <br>
+                    Overall, these findings identify shared cholesterol-related transcriptional responses to 
+                    pharmacological and genetic perturbations and link common genetic variation to distinct 
+                    features of cholesterol-pathway responses.
                 </p>
             </div>
+            <hr />
+            <div class="publication-text">
+                <a href="https://doi.org/10.1101/2025.11.08.687374" target="_blank"><h2>Gene editing in “cell villages” enables exploring disease-relevant mutations in many genetic backgrounds</h2></a>
+                <p class="subtitle">The Broad Institute of MIT and Harvard, Boston, MA, USA</p>
+                <p class="publication-summary">
+                    <b>My contribution: </b>
+                    RNA-seq data analysis, including differential gene expression, latent factor analysis, gene set enrichment analysis
+                    <br><br>
+                    The recent development of novel gene editing techniques such as CRISPR has ushered in a golden 
+                    opportunity for studying common genetic variation, particularly for genes associated with 
+                    complex polygenic diseases such as schizophrenia. However, the biggest limitations for applying this
+                    technology are throughput and cost. 
+                    <br>
+                    <br>
+                    Here, we developed a novel method for simultaneous genome editing in "cell villages" - 
+                    combined cultures of many different iPSC lines. This technique enables the simultaneous 
+                    editing of the genomes of several genetic lines, allowing for genetic studies of common variants 
+                    at scale. 
+                    <br>
+                    <br>
+                    We applied this method to neuronal villages by using pooled CRISPR editing to knock out two genes 
+                    associated with schizophrenia risk: LRP1, involved in cholesterol import; and NRXN1, involved in 
+                    presynaptic cell adhesion. We successfully generated homozygous and heterzygous knockouts which 
+                    revealed measurable losses in gene expression of the targeted genes. Overall, this work demonstrates 
+                    that village editing enables systematic dissection of gene-background interactions in human neurons, 
+                    offering a powerful framework for studying the polygenic architecture of psychiatric disease.
+                </p>
+            </div>
+            <hr />
+            <div class="publication-text">
+                <a href="https://doi.org/10.1101/2025.05.28.653507" target="_blank"><h2>Human genetic variation shapes the response of neurons to interferons</h2></a>
+                <p class="subtitle">The Broad Institute of MIT and Harvard, Boston, MA, USA</p>
+                <p class="publication-summary">
+                    <b>My contribution: </b>
+                    RNA-seq data analysis, including differential gene expression, eQTL discovery, rQTL candidate selection, gene set enrichment analysis, and latent factor analysis
+                    <br><br>
+                    Inflammation is increasingly recognized as important to neurologic disorders, including more 
+                    classic neuroimmune disease as well as neurodegenerative and neuropsychiatric disorders. 
+                    Interferons (IFN) are important mediators of central nervous system inflammation. 
+                    Individuals appear to vary in susceptibility to neuroinflammatory pathology, suggesting 
+                    that identifying human genetic modifiers of the neuronal IFN response might provide insight 
+                    into disease pathophysiology.
+                    <br><br>
+                    Here, we examined how these human genetic variants may influence the transcriptional response 
+                    to IFNs, and how these transcriptional responses subsequently modulates downstream 
+                    immune mechanisms. 
+                    <br><br>
+                    We found that the response to IFN-alpha (IFNa) and IFN-gamma (IFNg) induced differential expression 
+                    in a genotype-dependent manner (response QTLs, or rQTLs) in several 
+                    key genes associated with inflammation. Functional annotation of STAT1 binding to the genome 
+                    in response to IFN stimulus identified STAT1 binding sites as enriched for response-regulating 
+                    human genetic variation and also enabled identification of loci with IFN-dependent allele-specific 
+                    binding of STAT1. These results demonstrate how human genetic variation can influence IFN-dependent 
+                    mechanisms in neurons in disease-relevant ways.
+                </p>
+            </div>
+            <hr />
+            <div class="publication-text">
+                <a href="https://journals.asm.org/doi/10.1128/mbio.01667-20" target="_blank"><h2>Higher-Order Interactions Dampen Pairwise Competition in the Zebrafish Gut Microbiome</h2></a>
+                <p class="subtitle">University of Oregon, Eugene, OR, USA</p>
+                <p class="publication-summary">
+                    <b>My contribution: </b>
+                    designated zebrafish executioner and processing of intestinal microbes
+                    <br><br>
+                    The microbial communities resident in animal intestines are composed of multiple species 
+                    that together play important roles in host development, health, and disease. Due to the 
+                    complexity of these communities and the difficulty of characterizing them in situ, the 
+                    determinants of microbial composition remain largely unknown. Further, it is unclear for 
+                    many multispecies consortia whether their species-level makeup can be predicted based on 
+                    an understanding of pairwise species interactions or whether higher-order interactions are 
+                    needed to explain emergent compositions. 
+                    <br><br>
+                    To address this, we examine commensal intestinal 
+                    microbes in larval zebrafish, initially raised germfree, to allow the introduction of 
+                    controlled combinations of bacterial species. Using a dissection and plating assay, we 
+                    demonstrate the construction of communities of one to five bacterial species and show that 
+                    the outcomes from the two-species competitions fail to predict species abundances in more 
+                    complex communities. With multiple species present, interbacterial interactions become weaker, 
+                    suggesting that higher-order interactions in the vertebrate gut stabilize complex communities.
+                </p>
+            </div>
+        </section>
+    <script src="../script.js" type="module"></script>
 </body>
 
 </html>
