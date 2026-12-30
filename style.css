@@ -57,6 +57,15 @@ section {
     letter-spacing: 1px;
 }
 
+.logo a {
+    text-decoration: none;
+    color: var(--nav-text-color);
+    margin-left: 2rem;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+    pointer-events: auto;
+}
+
 nav a {
     text-decoration: none;
     color: var(--nav-text-color);
